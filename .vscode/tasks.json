@@ -1,0 +1,114 @@
+{
+  "version": "2.0.0",
+  "tasks": [
+    {
+      "label": "C/C++: gcc 编译当前文件 (debug)",
+      "type": "process",
+      "command": "${env:MINGW64}\\bin\\gcc.exe",
+      "args": [
+        "-fdiagnostics-color=never",
+        "-g",
+        "-std=c17",
+        "-finput-charset=UTF-8",
+        "-fexec-charset=UTF-8",
+        "-Wall",
+        "-Wextra",
+        "-static",
+        "-static-libgcc",
+        "${file}",
+        "-o",
+        "${workspaceFolder}\\build\\${fileBasenameNoExtension}.exe",
+        "-lm"
+      ],
+      "options": {
+        "cwd": "${workspaceFolder}"
+      },
+      "problemMatcher": ["$gcc"],
+      "group": {
+        "kind": "build",
+        "isDefault": true
+      },
+      "presentation": {
+        "reveal": "always",
+        "panel": "shared",
+        "clear": true
+      },
+      "detail": "编译当前 .c（静态链接），产物在 build 目录，带调试信息。这是默认生成任务"
+    },
+    {
+      "label": "C/C++: gcc 编译全部源文件 (debug)",
+      "type": "process",
+      "command": "${env:MINGW64}\\bin\\gcc.exe",
+      "args": [
+        "-fdiagnostics-color=never",
+        "-g",
+        "-std=c17",
+        "-finput-charset=UTF-8",
+        "-fexec-charset=UTF-8",
+        "-Wall",
+        "-Wextra",
+        "-static",
+        "-static-libgcc",
+        "${workspaceFolder}\\src\\*.c",
+        "-o",
+        "${workspaceFolder}\\build\\main.exe",
+        "-lm"
+      ],
+      "options": {
+        "cwd": "${workspaceFolder}"
+      },
+      "problemMatcher": ["$gcc"],
+      "group": "build",
+      "presentation": {
+        "reveal": "always",
+        "panel": "shared",
+        "clear": true
+      },
+      "detail": "把 src 文件夹下所有 .c 一起编译成 build\\main.exe（多文件项目用这个）"
+    },
+    {
+      "label": "C/C++: gcc 编译当前文件 (release)",
+      "type": "process",
+      "command": "${env:MINGW64}\\bin\\gcc.exe",
+      "args": [
+        "-std=c17",
+        "-finput-charset=UTF-8",
+        "-fexec-charset=UTF-8",
+        "-O2",
+        "-Wall",
+        "-Wextra",
+        "-static",
+        "-static-libgcc",
+        "${file}",
+        "-o",
+        "${workspaceFolder}\\build\\${fileBasenameNoExtension}.exe",
+        "-lm"
+      ],
+      "options": {
+        "cwd": "${workspaceFolder}"
+      },
+      "problemMatcher": ["$gcc"],
+      "group": "build",
+      "presentation": {
+        "reveal": "always",
+        "panel": "shared",
+        "clear": true
+      },
+      "detail": "发布版编译（-O2 优化，静态链接，不含调试信息）"
+    },
+    {
+      "label": "运行当前文件",
+      "type": "shell",
+      "command": "chcp 65001 | Out-Null; & '${workspaceFolder}\\build\\${fileBasenameNoExtension}.exe'",
+      "dependsOn": "C/C++: gcc 编译当前文件 (debug)",
+      "problemMatcher": [],
+      "group": "test",
+      "presentation": {
+        "reveal": "always",
+        "panel": "shared",
+        "clear": true
+      },
+      "detail": "先编译再以 UTF-8 编码运行当前文件（结果输出在终端）"
+    }
+  ]
+}

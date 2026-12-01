@@ -1,0 +1,29 @@
+{
+  "C_Cpp.default.compilerPath": "${env:MINGW64}\\bin\\gcc.exe",
+  "C_Cpp.default.cStandard": "c17",
+  "C_Cpp.default.cppStandard": "c++17",
+  "C_Cpp.default.intelliSenseMode": "windows-gcc-x64",
+  "C_Cpp.debugShortcut": false,
+  "cmake.cmakePath": "${env:MINGW64}\\bin\\cmake.exe",
+  "files.encoding": "utf8",
+  "files.autoGuessEncoding": true,
+  "terminal.integrated.windowsUseConptyDll": true,
+  "terminal.integrated.defaultProfile.windows": "PowerShell (UTF-8)",
+  "terminal.integrated.profiles.windows": {
+    "PowerShell (UTF-8)": {
+      "source": "PowerShell",
+      "args": [
+        "-NoExit",
+        "-ExecutionPolicy",
+        "Bypass",
+        "-File",
+        "${workspaceFolder}\\.vscode\\utf8.ps1"
+      ]
+    },
+    "PowerShell": {
+      "source": "PowerShell"
+    }
+  },
+  "editor.inlineSuggest.enabled": false,
+  "editor.tabCompletion": "on"
+}

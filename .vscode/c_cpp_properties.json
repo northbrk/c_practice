@@ -1,0 +1,28 @@
+{
+  "configurations": [
+    {
+      "name": "Win32 (MinGW-w64 gcc)",
+      "compilerPath": "${env:MINGW64}\\bin\\gcc.exe",
+      "includePath": [
+        "${workspaceFolder}",
+        "${workspaceFolder}\\src",
+        "${env:MINGW64}\\include",
+        "${env:MINGW64}\\x86_64-w64-mingw32\\include",
+        "${env:MINGW64}\\lib\\gcc\\x86_64-w64-mingw32\\16.2.0\\include",
+        "${env:MINGW64}\\lib\\gcc\\x86_64-w64-mingw32\\16.2.0\\include-fixed"
+      ],
+      "defines": [
+        "_DEBUG",
+        "UNICODE",
+        "_UNICODE"
+      ],
+      "compilerArgs": [
+        "-std=c17"
+      ],
+      "cStandard": "c17",
+      "cppStandard": "c++17",
+      "intelliSenseMode": "windows-gcc-x64"
+    }
+  ],
+  "version": 4
+}
